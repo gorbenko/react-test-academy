@@ -53,6 +53,7 @@ const CatalogPage = () => {
           type="text"
           placeholder="Поиск по названию..."
           value={filters.search}
+          name="filterName"
           onChange={(e) => dispatch(setSearch(e.target.value))}
           style={{ marginBottom: '16px', padding: '8px', width: '300px' }}
         />
@@ -76,7 +77,7 @@ const CatalogPage = () => {
           <option value="desc">По убыванию цены</option>
         </select>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '20px', marginTop: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginTop: '24px' }}>
           {filteredItems.map((product) => {
             const minPrice = getMinPrice(product);
             return (

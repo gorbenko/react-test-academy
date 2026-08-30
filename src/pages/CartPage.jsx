@@ -1,5 +1,6 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { fetchProducts } from '../features/products/productSlice';
 import { Link } from 'react-router-dom';
 import { updateQuantity, removeItem } from '../features/cart/cartSlice';
 import Header from '../components/Header';
@@ -24,6 +25,13 @@ const CartPage = () => {
     const size = sizes.find((s) => s.id === sizeId);
     return size ? `${size.name} (${size.number})` : 'Размер не найден';
   };
+
+  useEffect(() => {
+    // Если товаров в сторе нет вообще -> пытаемся загрузить
+    if (!products.length) {
+      dispatch(fetchProducts());
+    }
+  }, [dispatch, products]);
 
   if (!products.length && cart.length > 0) {
     return <div style={{ padding: '20px' }}><Header /> <p>Загрузка данных товаров...</p></div>;
@@ -76,7 +84,6 @@ const CartPage = () => {
                   {product ? (
                     <div>
                       <strong>{product.name}</strong><br />
-                      <small style={{ color: '#666' }}>{product.brand}</small>
                       {colorObj && colorObj.images.length > 0 && (
                         <img 
                           src={colorObj.images[0]} 
@@ -84,6 +91,7 @@ const CartPage = () => {
                           style={{ width: '80px', marginTop: '8px', borderRadius: '4px', objectFit: 'cover' }}
                         />
                       )}
+                      <br/><small style={{ color: '#666' }}>{product.brand}</small><br/>
                     </div>
                   ) : (
                     <span style={{ color: 'red' }}>Товар удален из каталога</span>

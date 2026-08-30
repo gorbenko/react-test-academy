@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts } from '../features/products/productSlice';
@@ -6,15 +6,12 @@ import { addToCart } from '../features/cart/cartSlice';
 
 import Header from '../components/Header';
 import ImageSlider from '../components/ImageSlider';
-// Импорт размеров обязателен!
 import { sizes } from '../services/api'; 
 
 const ProductPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  // --- ВСЕ ХУКИ ВЫЗЫВАЮТСЯ СРАЗУ, БЕЗ УСЛОВИЙ ---
   
   // Данные из стора
   const products = useSelector((state) => state.products.items);
@@ -67,8 +64,6 @@ const ProductPage = () => {
     );
     alert('Товар успешно добавлен в корзину!');
   };
-
-  // --- ЛОГИКА ОТРИСОВКИ (УСЛОВИЯ ТОЛЬКО ЗДЕСЬ, В JSX) ---
 
   // 1. Если товара нет И идет загрузка -> показываем лоадер
   if (!product && isLoading) {

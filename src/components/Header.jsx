@@ -1,7 +1,6 @@
-import React from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { getTotalCount, getTotalPrice } from '../features/cart/cartSelectors'; // см. ниже
+import { getTotalCount, getTotalPrice } from '../features/cart/cartSelectors';
 
 const Header = () => {
   const totalCount = useSelector(getTotalCount);
