@@ -294,4 +294,7 @@ export {
   getProducts,
   getProduct,
   getProductColor,
+  sizes,
+  categories,
+  products,
 };
