@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./ProductCard.module.css";
 import { useDispatch } from 'react-redux';
-import { addToCart } from '../../store/cartSlice';
+// import { addToCart } from '../../features/cart/cartSlice';
 
 const ProductCard = ({ item }) => {
     const dispatch = useDispatch();
@@ -10,7 +10,7 @@ const ProductCard = ({ item }) => {
 
     const handleAddToCart = (e, id) => {
         e.preventDefault();
-        dispatch(addToCart(id));
+        // dispatch(addToCart(id));
     };
 
     return <li className={styles.productCard} key={item.id}>
