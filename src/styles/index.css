@@ -50,3 +50,9 @@ code {
     transform: rotate(360deg);
   }
 }
+
+#root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

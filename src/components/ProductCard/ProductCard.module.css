@@ -1,0 +1,23 @@
+.productCard {
+    list-style: none;
+    display: inline-block;
+    padding: 10px;
+}
+
+.productCard:hover {
+    background-color: #eee;
+}
+
+.productCardLink {
+    text-decoration: none;
+}
+
+.productCardDescription {
+    display: flex;
+    flex-direction: column;
+    color: #000;    
+}
+
+.productCardImage {
+    width: 130px;
+}

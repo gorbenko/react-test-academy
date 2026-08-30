@@ -1,11 +1,13 @@
 import React from 'react'
+import { Route, Routes } from "react-router-dom";
+import { Catalog } from "./pages/Catalog"
+import { Item } from './pages/Item';
 
 export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <p>hello there</p>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Catalog />} />
+      <Route path="/item/:id" element={<Item />} />
+    </Routes>
   )
 }
