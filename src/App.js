@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
-import CatalogPage from "./pages/CatalogPage"
-import ProductPage from './pages/ProductPage';
-import CartPage from './pages/CartPage';
+import CatalogPage from "./pages/CatalogPage/CatalogPage"
+import ProductPage from './pages/ProductPage/ProductPage';
+import CartPage from './pages/CartPage/CartPage';
 
 export default function App() {
   return (

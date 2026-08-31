@@ -11,7 +11,7 @@ const ImageSlider = ({ images, initialIndex = 0 }) => {
     setCurrentIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1));
 
   useEffect(() => {
-    const timer = setInterval(next, 3000);
+    const timer = setInterval(next, 10000);
 
     return () => clearInterval(timer);
   }, [totalImages]);

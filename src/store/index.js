@@ -1,23 +1,12 @@
-import { createContext, useContext, useState, useMemo } from 'react';
+import { configureStore } from '@reduxjs/toolkit';
+import productsReducer from '../features/products/productSlice';
+import cartReducer from '../features/cart/cartSlice';
 
-const AppContext = createContext(undefined);
+export const store = configureStore({
+  reducer: {
+    products: productsReducer,
+    cart: cartReducer,
+  },
+});
 
-export const AppProvider = ({ children }) => {
-    const initialCart = localStorage.getItem('cart') || [];
-
-    const [cart, setCart] = useState(initialCart);
-    const [products, setProducts] = useState([]);
-
-    const value = useMemo(
-        () => ({ cart, setCart, products, setProducts }),
-        [cart, products]
-    );
-
-    return <AppContext.Provider value={value}>{children}</AppContext.Provider>
-}
-
-export const useApp = () => {
-  const context = useContext(AppContext);
-  if (!context) throw new Error('useApp must be used within an AppProvider');
-  return context;
-};
+export default store;
